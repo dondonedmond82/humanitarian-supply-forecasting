@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# generated data, accounts and secrets: never commit them
+data/*.sqlite
+data/*.tmp
+data/audit_log.jsonl
+config/users.json
+.secrets/

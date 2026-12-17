@@ -1,0 +1,30 @@
+# Synthetic data settings. All sites, items, prices and volumes are made up for the demo.
+
+simulation:
+  start: "2022-01-01"
+  end: "2023-12-31"
+  seed: 2023
+  fuel_price_xaf_per_litre: 900
+
+sites:
+  - {name: Bangui,     programme: Coordination,       population: 1.6, gensets: 1, genset_lph: 9,  grid_power: true,  link: Fibre, capacity_mbps: 50, it_cost_xaf_month: 1500000}
+  - {name: Bria,       programme: Hospital,           population: 1.0, gensets: 2, genset_lph: 11, grid_power: false, link: VSAT,  capacity_mbps: 10, it_cost_xaf_month: 2200000}
+  - {name: Bangassou,  programme: Hospital,           population: 1.1, gensets: 2, genset_lph: 10, grid_power: false, link: VSAT,  capacity_mbps: 10, it_cost_xaf_month: 2200000}
+  - {name: Paoua,      programme: Primary care,       population: 0.7, gensets: 1, genset_lph: 8,  grid_power: false, link: VSAT,  capacity_mbps: 6,  it_cost_xaf_month: 1700000}
+  - {name: Kabo,       programme: Primary care,       population: 0.6, gensets: 1, genset_lph: 7,  grid_power: false, link: VSAT,  capacity_mbps: 6,  it_cost_xaf_month: 1700000}
+  - {name: Batangafo,  programme: Emergency response, population: 0.9, gensets: 1, genset_lph: 9,  grid_power: false, link: VSAT,  capacity_mbps: 8,  it_cost_xaf_month: 1900000}
+  - {name: Carnot,     programme: Primary care,       population: 0.6, gensets: 1, genset_lph: 7,  grid_power: false, link: VSAT,  capacity_mbps: 6,  it_cost_xaf_month: 1700000}
+
+# season: malaria (peak Jul-Oct), diarrhoea (peak May-Sep) or none
+items:
+  - {code: ACT,   name: Artemether-lumefantrine (ACT), unit: treatment courses, daily_base: 60,  season: malaria,   unit_cost_xaf: 450,   lead_time_days: 60}
+  - {code: RDT,   name: Malaria rapid diagnostic test, unit: tests,             daily_base: 110, season: malaria,   unit_cost_xaf: 350,   lead_time_days: 60}
+  - {code: ORS,   name: Oral rehydration salts,        unit: sachets,           daily_base: 70,  season: diarrhoea, unit_cost_xaf: 60,    lead_time_days: 45}
+  - {code: AMOX,  name: Amoxicillin 500 mg,            unit: boxes of 100,      daily_base: 4,   season: none,      unit_cost_xaf: 5200,  lead_time_days: 75}
+  - {code: RL1L,  name: Ringer lactate 1 L,            unit: bags,              daily_base: 25,  season: malaria,   unit_cost_xaf: 900,   lead_time_days: 45}
+  - {code: GLOVE, name: Examination gloves,            unit: boxes of 100,      daily_base: 6,   season: none,      unit_cost_xaf: 3500,  lead_time_days: 30}
+
+planning:
+  service_level: 0.95        # probability of not running out during the lead time
+  review_period_days: 30     # orders are placed once a month
+  forecast_weeks: 13

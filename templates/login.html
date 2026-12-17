@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · Supply Chain Monitor</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #111620; --card: #151b26; --line: #232c3b;
+    --text: #e6e9ef; --muted: #8b95a7; --accent: #f5a524; --accent2: #3fb8af;
+    --danger: #f2495c; --ok: #73bf69; --focus: rgba(245,165,36,.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+    display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh;
+  }
+  /* ---------- brand side ---------- */
+  .brand {
+    position: relative; overflow: hidden; padding: 56px 64px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background:
+      radial-gradient(900px 500px at 10% 0%, rgba(245,165,36,.16), transparent 60%),
+      radial-gradient(700px 500px at 100% 100%, rgba(63,184,175,.14), transparent 60%),
+      linear-gradient(160deg, #0f141d 0%, #0b0e14 100%);
+    border-right: 1px solid var(--line);
+  }
+  .brand::before {   /* dashboard grid */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: .35;
+    mask-image: radial-gradient(ellipse at 30% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000 30%, transparent 75%);
+  }
+  .brand > * { position: relative; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), #e0731a);
+    box-shadow: 0 8px 24px rgba(245,165,36,.25);
+  }
+  .logo-text b { display: block; font-size: 17px; letter-spacing: .2px; }
+  .logo-text span { font-size: 12.5px; color: var(--muted); }
+  .hero h1 { font-size: 38px; line-height: 1.15; margin: 0 0 14px; font-weight: 700; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 15.5px; line-height: 1.6; max-width: 520px; margin: 0; }
+  .features { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; max-width: 520px; }
+  .features li { display: flex; gap: 14px; align-items: flex-start; font-size: 14px; color: #c9cfda; }
+  .features .ic {
+    flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+    background: rgba(255,255,255,.04); border: 1px solid var(--line);
+  }
+  .features b { display: block; color: var(--text); font-size: 14px; margin-bottom: 2px; }
+  .preview {
+    margin-top: 34px; max-width: 520px; background: rgba(21,27,38,.85); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 18px 10px; backdrop-filter: blur(4px);
+  }
+  .preview-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .preview-head b { color: var(--text); font-weight: 600; }
+  .pill { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(242,73,92,.15); color: var(--danger); }
+  .brand footer { font-size: 12px; color: var(--muted); }
+
+  /* ---------- form side ---------- */
+  .auth { display: grid; place-items: center; padding: 40px 24px; background: var(--panel); }
+  .card {
+    width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 36px 34px 30px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    animation: rise .5s ease-out both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .card h2 { margin: 0 0 6px; font-size: 24px; font-weight: 700; }
+  .card .sub { margin: 0 0 26px; color: var(--muted); font-size: 14px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 7px; color: #c9cfda; }
+  .field { position: relative; margin-bottom: 18px; }
+  .field svg.lead { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); opacity: .6; }
+  input[type=text], input[type=password] {
+    width: 100%; height: 46px; padding: 0 44px 0 42px; border-radius: 10px;
+    background: #0e131c; border: 1px solid var(--line); color: var(--text); font-size: 15px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder { color: #5d6778; }
+  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--focus); }
+  .toggle {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: 0; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 6px;
+  }
+  .toggle:hover { color: var(--text); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 22px; font-size: 13px; color: var(--muted); }
+  .caps { display: none; color: var(--accent); }
+  button.submit {
+    width: 100%; height: 48px; border: 0; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), #e0731a); color: #1a1206;
+    font-size: 15px; font-weight: 700; letter-spacing: .2px;
+    box-shadow: 0 10px 24px rgba(245,165,36,.25); transition: transform .08s, filter .15s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  button.submit:hover { filter: brightness(1.06); }
+  button.submit:active { transform: translateY(1px); }
+  button.submit[disabled] { filter: grayscale(.3) brightness(.85); cursor: progress; }
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(26,18,6,.35); border-top-color: #1a1206; border-radius: 50%; animation: spin .7s linear infinite; display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .msg { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 10px; font-size: 13.5px; margin-bottom: 20px; line-height: 1.45; }
+  .msg.error { background: rgba(242,73,92,.12); border: 1px solid rgba(242,73,92,.35); color: #ffb3bd; }
+  .msg.info { background: rgba(115,191,105,.10); border: 1px solid rgba(115,191,105,.3); color: #c4ecbd; }
+  details.demo { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: var(--muted); }
+  details.demo summary { cursor: pointer; color: #c9cfda; }
+  details.demo ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.8; }
+  details.demo code { background: #0e131c; border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+  .legal { margin-top: 22px; text-align: center; font-size: 12px; color: #5d6778; line-height: 1.5; }
+  @media (max-width: 960px) {
+    body { grid-template-columns: 1fr; }
+    .brand { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } .spinner { animation: none; } }
+</style>
+</head>
+<body>
+  <section class="brand" aria-hidden="true">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>
+        </svg>
+      </div>
+      <div class="logo-text"><b>Supply Chain Monitor</b><span>Humanitarian logistics · Central African Republic</span></div>
+    </div>
+
+    <div class="hero">
+      <h1>See shortages and waste<br><em>before they happen.</em></h1>
+      <p>Demand forecasts, stock planning and anomaly detection for medicines, fuel and connectivity across field sites.</p>
+      <ul class="features">
+        <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>
+          <div><b>Procurement forecasts</b>Seasonal demand, safety stock and order suggestions per site.</div></li>
+        <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3fb8af" stroke-width="2" stroke-linecap="round"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>
+          <div><b>Fuel monitoring</b>Overconsumption and unexplained losses flagged daily.</div></li>
+        <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8ab8ff" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg></span>
+          <div><b>Bandwidth &amp; alerts</b>Link saturation, unusual traffic and threshold alerts.</div></li>
+      </ul>
+
+      <div class="preview">
+        <div class="preview-head"><span><b>ACT demand</b> · weekly forecast</span><span class="pill">2 stock-out risks</span></div>
+        <svg viewBox="0 0 480 110" width="100%" height="110" role="img">
+          <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5a524" stop-opacity=".35"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#232c3b"><line x1="0" y1="25" x2="480" y2="25"/><line x1="0" y1="55" x2="480" y2="55"/><line x1="0" y1="85" x2="480" y2="85"/></g>
+          <path d="M0 88 C40 86 70 84 100 80 S160 60 190 46 S240 30 270 42 S320 74 350 80 L350 105 L0 105Z" fill="url(#g)"/>
+          <path d="M0 88 C40 86 70 84 100 80 S160 60 190 46 S240 30 270 42 S320 74 350 80" fill="none" stroke="#f5a524" stroke-width="2.5"/>
+          <path d="M350 80 C380 82 410 70 440 56 S470 44 480 40 L480 18 C460 24 430 36 400 52 S370 70 350 70Z" fill="#3fb8af" opacity=".18"/>
+          <path d="M350 80 C380 80 410 66 440 52 S470 34 480 30" fill="none" stroke="#3fb8af" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <line x1="350" y1="10" x2="350" y2="105" stroke="#5d6778" stroke-dasharray="3 4"/>
+          <circle cx="270" cy="42" r="4" fill="#f2495c"/>
+        </svg>
+      </div>
+    </div>
+
+    <footer>Demonstration with synthetic data. No real patient, supplier or staff data.</footer>
+  </section>
+
+  <main class="auth">
+    <form class="card" method="post" action="/login" autocomplete="on" novalidate id="login-form">
+      <h2>Sign in</h2>
+      <p class="sub">Use your account to open the dashboard.</p>
+
+      {% if error %}
+      <div class="msg error" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <span>{{ error }}</span>
+      </div>
+      {% elif info %}
+      <div class="msg info" role="status">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>{{ info }}</span>
+      </div>
+      {% end %}
+
+      <input type="hidden" name="next" value="{{ next_url }}">
+
+      <label for="username">User name</label>
+      <div class="field">
+        <svg class="lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9cfda" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <input type="text" id="username" name="username" value="{{ username }}" placeholder="e.g. logistics"
+               autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64" {% if not username %}autofocus{% end %}>
+      </div>
+
+      <label for="password">Password</label>
+      <div class="field">
+        <svg class="lead" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9cfda" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <input type="password" id="password" name="password" placeholder="Your password"
+               autocomplete="current-password" required {% if username %}autofocus{% end %}>
+        <button type="button" class="toggle" id="toggle" aria-label="Show password" title="Show password">
+          <svg id="eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <div class="row">
+        <span class="caps" id="caps">Caps Lock is on</span>
+        <span>Session lasts 24 hours</span>
+      </div>
+
+      <button class="submit" type="submit" id="submit"><span class="spinner" id="spin"></span><span id="label">Sign in</span></button>
+
+      {% if demo %}
+      <details class="demo">
+        <summary>Demo accounts are active</summary>
+        <ul>
+          <li><code>admin</code> · all pages and the audit log</li>
+          <li><code>logistics</code> · supply, forecasts and fuel</li>
+          <li><code>itops</code> · IT and bandwidth</li>
+        </ul>
+        <p style="margin:10px 0 0">Passwords are in the README. Change them with <code>python -m supplychain.users passwd</code> before sharing the app.</p>
+      </details>
+      {% end %}
+
+      <p class="legal">Synthetic data for demonstration.<br>Access is logged.</p>
+    </form>
+  </main>
+
+<script>
+  (function () {
+    var pw = document.getElementById('password');
+    var btn = document.getElementById('toggle');
+    btn.addEventListener('click', function () {
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      btn.title = show ? 'Hide password' : 'Show password';
+      btn.style.color = show ? '#f5a524' : '';
+      pw.focus();
+    });
+    var caps = document.getElementById('caps');
+    pw.addEventListener('keyup', function (e) {
+      caps.style.display = e.getModifierState && e.getModifierState('CapsLock') ? 'inline' : 'none';
+    });
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      var u = document.getElementById('username');
+      if (!u.value.trim() || !pw.value) { e.preventDefault(); (u.value.trim() ? pw : u).focus(); return; }
+      var s = document.getElementById('submit');
+      s.disabled = true;
+      document.getElementById('spin').style.display = 'inline-block';
+      document.getElementById('label').textContent = 'Signing in...';
+    });
+  })();
+</script>
+</body>
+</html>

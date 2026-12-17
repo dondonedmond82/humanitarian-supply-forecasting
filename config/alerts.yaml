@@ -1,0 +1,24 @@
+# Alert thresholds. Change them here; run the pipeline again to apply them.
+
+fuel:
+  robust_z: 3.0              # litres per run hour this far above the 28-day median -> overconsumption
+  unexplained_loss_litres: 150   # stock fell by more than this without matching consumption
+bandwidth:
+  saturation_utilisation: 0.90   # share of link capacity
+  saturation_min_hours: 2        # consecutive hours at or above the level
+  alert_min_hours: 3             # saturation events this long raise an alert
+  unusual_robust_z: 4.0          # traffic far above the usual level for that hour of the week
+  unusual_min_utilisation: 0.5
+inventory:
+  alert_on: [stock-out risk, reorder now]
+multi_signal:
+  contamination: 0.02        # share of site-days flagged by the Isolation Forest
+
+severity:
+  stock-out risk: critical
+  fuel loss: high
+  reorder now: medium
+  fuel overconsumption: medium
+  bandwidth saturation: medium
+  unusual traffic: low
+  multi-signal anomaly: low
